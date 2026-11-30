@@ -122,6 +122,17 @@ scripts/     NapCat 服务化脚本
 video/       图文卡视频生成（PIL + edge-tts + ffmpeg）
 ```
 
+### 文档
+
+| 文件 | 讲什么 |
+|---|---|
+| [docs/qq-channel.md](docs/qq-channel.md) | NapCat + dsh-im：两个端口怎么分工、服务化、验证 |
+| [docs/proactive.md](docs/proactive.md) | drop-by：定时主动开口的原理、闸门、成本 |
+| [docs/persona.md](docs/persona.md) | persona-modes：切人格、与旧 personaPrefix 的冲突 |
+| [docs/douyin.md](docs/douyin.md) | 刷抖音 / 评论 / 投稿，`dy_publish` 失效与 CDP 兜底 |
+| [docs/video-pipeline.md](docs/video-pipeline.md) | 出片管线：剧本格式、配音、折行经验 |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | **排障手册**：真实报错 + 确认过的原因 |
+
 ---
 
 ## 致谢
