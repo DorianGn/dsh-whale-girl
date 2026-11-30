@@ -21,28 +21,10 @@
 
 ## 架构
 
-```
-                    ┌──────────────────────────────┐
-   你的 QQ ────────► │  NapCat（Windows 服务）        │
-   （小号）          │  OneBot v11                   │
-                    │   ├─ ws server  0.0.0.0:3001  │◄──── drop-by（主动发消息）
-                    │   └─ ws client  → 127.0.0.1:6700│
-                    └──────────────┬───────────────┘
-                                   │ 反向 WS
-                    ┌──────────────▼───────────────┐
-                    │  DSH（DeepSeek Harness）      │
-                    │  ├─ dsh-im       聊天收发      │
-                    │  ├─ drop-by      定时主动开口  │
-                    │  ├─ persona-modes 人格切换     │
-                    │  └─ dsh-douyin-life 抖音       │
-                    └──────────────┬───────────────┘
-                                   │
-                    ┌──────────────▼───────────────┐
-                    │  video/ 出片管线               │
-                    │  PIL 图文卡 → edge-tts 配音    │
-                    │  → ffmpeg 合成 → mp4          │
-                    └──────────────────────────────┘
-```
+![架构图](docs/architecture.png)
+
+> 图源：[`docs/architecture.puml`](docs/architecture.puml)（PlantUML）。改完用
+> `java -jar plantuml.jar -tpng -tsvg docs/architecture.puml` 重渲。
 
 **关键设计**：NapCat 跑成 **Windows 服务**，不挂在 DSH 进程树下。这样 DSH 随便重启，QQ 通道都不掉。
 

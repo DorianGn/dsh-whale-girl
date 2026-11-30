@@ -1,0 +1,66 @@
+@startuml architecture
+!theme plain
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam padding 6
+skinparam arrowThickness 1.3
+skinparam componentStyle rectangle
+skinparam noteBackgroundColor #FFF9E6
+skinparam noteBorderColor #C9A227
+
+title DSH 鲸鱼娘 · 整体架构
+
+cloud "QQ 服务器" as QQ
+cloud "抖音" as Douyin
+cloud "GitHub\n(插件源)" as GitHub
+
+actor "主人\n(大号 QQ)" as User
+
+node "Windows 主机" as Host {
+  component "NapCat\nWindows 服务" as NapCat
+  component "DSH Desktop\nDeepSeek Harness" as DSH
+  component "Chrome\nCDP :9222" as Chrome
+  component "出片管线\nPython" as Video
+  database "配置与数据" as Store
+}
+
+User <--> QQ
+QQ <--> NapCat : NTQQ
+NapCat <--> DSH : 6700 反向\n(收发聊天)
+DSH --> NapCat : 3001 正向\n(主动发消息)
+Chrome <--> Douyin : 页面
+DSH <--> Chrome : CDP
+Video --> DSH : mp4
+DSH --> Douyin : 投稿
+DSH ..> Store : 读写
+DSH ..> GitHub : 装插件
+NapCat ..> GitHub : 市场
+
+note right of NapCat
+  6099 WebUI · 3001 正向 WS
+  6700 反向 WS 客户端
+  独立服务：DSH 重启不掉
+  重启电脑后需重新扫码
+end note
+
+note right of DSH
+  dsh-im · drop-by
+  persona-modes · dsh-douyin-life
+  drop-by 闸门任一不过
+  → 只记账，不发，不花 token
+end note
+
+note right of Video
+  PIL 卡片 → edge-tts → ffmpeg
+  剧本 JSON 驱动 · 竖屏 1080×1920
+end note
+
+note right of Chrome
+  沙箱下写不了 profile 会秒退
+  启动需提权
+end note
+
+@enduml
