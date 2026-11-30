@@ -1,0 +1,26 @@
+{
+  "on": true,
+  "dryRun": true,
+  "mode": "random",
+  "everyMinutes": 30,
+  "minMinutes": 20,
+  "maxMinutes": 45,
+  "targets": [],
+  "lines": [
+    "突然想跟他说句话",
+    "问问他吃饭了没有",
+    "有点想他，找个借口敲个门好了。"
+  ],
+  "quietFrom": 1,
+  "quietTo": 8,
+  "dailyCap": 8,
+  "cooldownMinutes": 15,
+  "warmupMinutes": 5,
+  "frame": true,
+  "lineWriteMode": "free",
+  "qqOn": true,
+  "qqWsUrl": "ws://127.0.0.1:3001",
+  "qqToken": "",
+  "qqTarget": "YOUR_RECEIVING_QQ",
+  "qqMode": "reply"
+}

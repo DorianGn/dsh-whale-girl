@@ -1,0 +1,14 @@
+# ~/.dsh/profiles/<profile>/cordis.patch.yml
+# 只保留与本项目相关的片段；其余条目按你机器上的实际情况保留。
+- id: persona-modes
+  name: dsh-persona-modes
+  config:
+    defaultMode: whale      # 可选：whale / daughter / catgirl / tsundere / ...
+    command: true
+
+# 如果之前用 personaPrefix 写过人设，记得删掉，否则会和人格模式打架
+# - id: system-prompt
+#   name: "@deepseek-ai/dsh-system-prompt"
+#   config:
+#     personaPrefix: >-
+#       你是「大肥鱼」...

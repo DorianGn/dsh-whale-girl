@@ -1,0 +1,18 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.pip-tmp/
+.tmp/
+# 生成物
+out/
+_frames_*/
+_v2_*/
+*.mp4
+*.mp3
+# 配置与凭据（绝不提交）
+*.local.json
+.env
+# 立绘/素材版权自担
+assets/*.png
+assets/*.jpg
