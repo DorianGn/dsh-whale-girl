@@ -169,3 +169,26 @@ profile 的 `cordis.patch.yml` 里如果同时有 `system-prompt.personaPrefix` 
 ## 7. 抖音
 
 见 [douyin.md](douyin.md)。
+
+---
+
+## 8. git 推送
+
+### `sh.exe: fatal error - couldn't create signal pipe, Win32 error 5`
+
+```
+0 [main] sh (20628) D:\develop\Git\usr\bin\sh.exe: *** fatal error - couldn't create signal pipe, Win32 error 5
+fatal: Could not read from remote repository.
+```
+
+**原因**：受限环境禁止子进程创建命名管道，`git` 调 `ssh.exe` 时被拦。
+**处理**：换到不受限的终端执行 `git push`（或对该条命令单独放开权限）。`git status` / `commit` 不受影响，只有涉及 ssh 的推送/拉取会中招。
+
+### HTTPS 走不通
+
+`https://github.com/...` 报 `schannel: AcquireCredentialsHandle failed` 时，改用 SSH：
+
+```bash
+git remote set-url origin git@github.com:<owner>/<repo>.git
+ssh -T git@github.com      # 先确认身份
+```
